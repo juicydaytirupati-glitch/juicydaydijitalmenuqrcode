@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juicy Day | Choose Table</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light">
+
+    <div class="container text-center my-5">
+        <div class="animate-ui">
+            <img src="download.jpeg" alt="Logo" width="90" height="90" class="rounded-circle shadow mb-3 border border-danger border-3">
+            <h1 class="fw-black text-dark mb-1">Welcome to Juicy Day</h1>
+            <p class="text-muted mb-4">Please tap your designated Table Number below to open the menu</p>
+        </div>
+
+        <div class="row row-cols-3 row-cols-sm-4 row-cols-md-6 row-cols-lg-9 g-3 mt-2" id="tables-grid"></div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const grid = document.getElementById("tables-grid");
+            let delay = 0;
+            for (let t = 1; t <= 45; t++) {
+                const col = document.createElement("div");
+                col.className = "col animate-ui";
+                col.style.animationDelay = `${delay}s`;
+                col.innerHTML = `
+                    <div class="card p-4 border-0 shadow-sm text-center bg-white interactive-card" onclick="goToMenu(${t})">
+                        <i class="fa fa-chair text-danger mb-2 fs-4"></i>
+                        <h4 class="fw-bold mb-0 text-dark">${t}</h4>
+                    </div>`;
+                grid.appendChild(col);
+                delay += 0.015;
+            }
+        });
+        function goToMenu(tableNum) {
+            window.location.href = `index.html?table=${tableNum}`;
+        }
+    </script>
+</body>
+</html>
